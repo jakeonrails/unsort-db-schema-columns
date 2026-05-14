@@ -48,6 +48,10 @@ Note: the gem only affects future dumps. The `schema.rb` already on disk is what
 
 Prepends `ActiveRecord::SchemaDumper` and overrides `#table` with a copy of the upstream method that omits the `.sort_by(&:name)` call introduced in PR #53281. A boot-time warning fires if loaded against an untested ActiveRecord major version, since the copied method body could drift.
 
+## Why only columns?
+
+`SchemaDumper` also sorts tables, indexes, foreign keys, check constraints, and unique constraints. Those sorts have been in Rails for years (some since 2009) and this gem leaves them alone — only column ordering inside a table has functional consequences in the database engine (Postgres alignment padding, `SELECT *` ordinal position, `pg_dump`/`put_copy_data` round-trips, `add_column :after`/`:before`). Tables, indexes, and constraints are independent named objects; the order they're created has no effect on engine behavior, so sorting them in `schema.rb` is pure diff-stability with no downside.
+
 ## Caveats
 
 - Coupled to ActiveRecord 8.x's `SchemaDumper#table` method body. When you upgrade Rails, re-diff against [`activerecord/lib/active_record/schema_dumper.rb`](https://github.com/rails/rails/blob/main/activerecord/lib/active_record/schema_dumper.rb) and bump the version constraint here.
