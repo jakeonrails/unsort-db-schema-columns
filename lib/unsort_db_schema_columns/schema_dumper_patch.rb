@@ -1,7 +1,7 @@
 require "active_record"
 require "active_record/schema_dumper"
 
-module UnsortSchema
+module UnsortDbSchemaColumns
   # Restores the pre-#53281 behavior: dump columns in the order the database
   # returns them (ordinal position), instead of alphabetically by name.
   #
@@ -95,10 +95,10 @@ module UnsortSchema
   end
 end
 
-ActiveRecord::SchemaDumper.prepend(UnsortSchema::SchemaDumperPatch)
+ActiveRecord::SchemaDumper.prepend(UnsortDbSchemaColumns::SchemaDumperPatch)
 
 unless ActiveRecord::VERSION::MAJOR == 8
-  warn "[unsort_schema] Tested against ActiveRecord 8.x; running on " \
+  warn "[unsort_db_schema_columns] Tested against ActiveRecord 8.x; running on " \
        "#{ActiveRecord::VERSION::STRING}. Verify schema dumps look right; " \
        "the upstream SchemaDumper#table method may have drifted."
 end

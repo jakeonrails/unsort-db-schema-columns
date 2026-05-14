@@ -1,7 +1,7 @@
 require "test_helper"
 require "stringio"
 
-class UnsortSchemaTest < Minitest::Test
+class UnsortDbSchemaColumnsTest < Minitest::Test
   def setup
     conn = ActiveRecord::Base.connection
     conn.drop_table :widgets, if_exists: true

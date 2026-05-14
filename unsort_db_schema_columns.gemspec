@@ -1,8 +1,8 @@
-require_relative "lib/unsort_schema/version"
+require_relative "lib/unsort_db_schema_columns/version"
 
 Gem::Specification.new do |spec|
-  spec.name        = "unsort_schema"
-  spec.version     = UnsortSchema::VERSION
+  spec.name        = "unsort_db_schema_columns"
+  spec.version     = UnsortDbSchemaColumns::VERSION
   spec.authors     = ["Jake Moffatt"]
   spec.email       = ["jake.moffatt@gmail.com"]
 

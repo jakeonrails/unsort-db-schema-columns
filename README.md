@@ -1,4 +1,4 @@
-# unsort_schema
+# unsort_db_schema_columns
 
 Restore the natural (database ordinal) column order in Rails `schema.rb` dumps.
 
@@ -31,7 +31,7 @@ You probably don't need it if you're a small team where merge conflicts in `sche
 
 ```ruby
 # Gemfile
-gem "unsort_schema"
+gem "unsort_db_schema_columns"
 ```
 
 That's it. A Railtie auto-applies the patch when ActiveRecord loads.

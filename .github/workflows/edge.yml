@@ -29,7 +29,7 @@ jobs:
         with:
           script: |
             const title = "Rails edge build failing";
-            const body = `The weekly Rails edge build failed: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\nLikely cause: \`ActiveRecord::SchemaDumper#table\` has drifted upstream and the copied method body in \`lib/unsort_schema/schema_dumper_patch.rb\` needs to be re-synced.`;
+            const body = `The weekly Rails edge build failed: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\nLikely cause: \`ActiveRecord::SchemaDumper#table\` has drifted upstream and the copied method body in \`lib/unsort_db_schema_columns/schema_dumper_patch.rb\` needs to be re-synced.`;
             const existing = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
               repo: context.repo.repo,
