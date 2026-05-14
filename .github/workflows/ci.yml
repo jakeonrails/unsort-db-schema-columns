@@ -8,6 +8,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.experimental }}
     strategy:
       fail-fast: false
       matrix:
@@ -15,6 +16,13 @@ jobs:
         gemfile:
           - gemfiles/rails_8_0.gemfile
           - gemfiles/rails_8_1.gemfile
+        experimental: [false]
+        include:
+          # Ruby 4.0 hasn't shipped yet; ruby-head is trunk, which will
+          # eventually become 4.0. Allowed to fail until it's released.
+          - ruby: "ruby-head"
+            gemfile: gemfiles/rails_8_1.gemfile
+            experimental: true
     env:
       BUNDLE_GEMFILE: ${{ matrix.gemfile }}
     steps:
