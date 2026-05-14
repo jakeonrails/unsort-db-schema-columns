@@ -15,6 +15,15 @@ Gem::Specification.new do |spec|
     dump columns in the order the database actually stores them.
   DESC
   spec.license     = "MIT"
+  spec.homepage    = "https://github.com/jakeonrails/unsort-db-schema-columns"
+
+  spec.metadata = {
+    "homepage_uri"      => spec.homepage,
+    "source_code_uri"   => spec.homepage,
+    "bug_tracker_uri"   => "#{spec.homepage}/issues",
+    "changelog_uri"     => "#{spec.homepage}/blob/main/README.md",
+    "rubygems_mfa_required" => "true",
+  }
 
   spec.required_ruby_version = ">= 3.1"
 
