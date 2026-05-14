@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ["3.2", "3.3", "3.4"]
+        gemfile:
+          - gemfiles/rails_8_0.gemfile
+          - gemfiles/rails_8_1.gemfile
+        experimental: [false]
+        include:
+          # Ruby 4.0 hasn't shipped yet; ruby-head is trunk, which will
+          # eventually become 4.0. Allowed to fail until it's released.
+          - ruby: "ruby-head"
+            gemfile: gemfiles/rails_8_1.gemfile
+            experimental: true
+    env:
+      BUNDLE_GEMFILE: ${{ matrix.gemfile }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - run: bundle exec rake test
